@@ -14,7 +14,6 @@
         <div>Medi<span class="xora">Xora</span></div>
     </a>
     <div class="nav-actions">
-        <button class="btn btn-outline btn-sm" onclick="toggleElderlyMode()" data-i18n="elderlyBtn">وضع كبار السن</button>
         <button class="btn btn-secondary btn-sm" onclick="toggleLanguage()" data-i18n="langBtn">English</button>
         <button class="btn btn-danger btn-sm" onclick="resetDemoDB()">Reset DB</button>
         <button class="btn btn-primary btn-sm" onclick="logout()" data-i18n="logout">تسجيل الخروج</button>
@@ -88,6 +87,7 @@ function renderMenu(role) {
             { id: "plans", label: "📋 الخطط والأدوية" },
             { id: "appointments", label: "📅 المواعيد" },
             { id: "journey", label: "🧭 رحلة المريض" },
+            { id: "subscription", label: "⭐ باقة كبار السن والأسرة" },
             { id: "notifications", label: "🔔 الإشعارات" }
         ],
         doctor: [
@@ -132,6 +132,7 @@ function renderDashboard() {
     if (currentTab === "plans") return renderPlans(user, db, main);
     if (currentTab === "appointments") return renderAppointments(user, db, main);
     if (currentTab === "journey") return renderJourney(db, main);
+    if (currentTab === "subscription") return renderSubscription(db, main);
     if (currentTab === "org_doctors") return renderOrgDoctors(db, main);
     if (currentTab === "admin_logs") return renderAdminLogs(db, main);
     if (currentTab === "notifications") return renderNotifications(user, db, main);
@@ -143,7 +144,6 @@ function renderOverview(user, db, main) {
     const myPlans = db.treatmentPlans.length;
     const pendingReviews = db.medicalRecords.filter(r => r.status === "Waiting Doctor Review").length;
 
-    // Composition Demo
     const composedCase = new MedicalCase(db.patients[0], db.doctors[0], db.organizations[0], db.medicalRecords, db.treatmentPlans, db.medications);
     const summary = composedCase.getSummary();
 
@@ -270,13 +270,25 @@ function submitDoctorReview() {
 function renderAI(user, db, main) {
     const matches = MedicalAIEngine.matchDoctors(db.patients[0].conditionText, db.doctors);
     main.innerHTML = `
-        <h2 style="color:var(--primary); margin-bottom:1rem;">المساعد الطبي التجريبي (AI Demo)</h2>
+        <h2 style="color:var(--primary); margin-bottom:1rem;">المساعد الطبي الذكي (AI Demo)</h2>
         <div class="disclaimer">هذا نموذج تجريبي للتوضيح، ولا يمثل تشخيصاً أو تحليلاً طبياً حقيقياً.</div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+            <h3>📸 صوّر التحليل أو ارفع صورته للـ AI</h3>
+            <label class="upload-zone" for="labImageInput">
+                <div><b>اضغط هنا لفتح الكاميرا أو اختيار صورة التحليل (JPG / PNG)</b></div>
+                <small style="color:var(--text-muted);">الـ AI هيقرأ الصورة ويستخرج القيم ويشرح معناها بشكل مبدئي</small>
+                <img id="labPreview" style="display:none; margin:10px auto;" alt="معاينة التحليل">
+            </label>
+            <input type="file" id="labImageInput" accept="image/*" capture="environment" style="display:none;" onchange="handleLabImageUpload(event)">
+            <div id="aiImageResult"></div>
+        </div>
+
         <div class="grid grid-2">
             <div class="card">
                 <h3>محادثة المساعد الطبي</h3>
                 <div class="chat-box" id="aiChatBox">
-                    <div class="msg ai">أهلاً بك! اسألني عن أي مصطلح طبي أو اكتب أعراضك أو نص تحليل لتجربة التصنيف التجريبي (AI Classification).</div>
+                    <div class="msg ai">أهلاً بك! اسألني عن أي مصطلح طبي أو اكتب أعراضك أو نص تحليل لتجربة التصنيف.</div>
                 </div>
                 <div style="display:flex; gap:8px;">
                     <input id="aiInput" placeholder="مثال: ما معنى HbA1c؟ أو عندي ضغط وسكر">
@@ -284,8 +296,7 @@ function renderAI(user, db, main) {
                 </div>
             </div>
             <div class="card">
-                <h3>ترشيح أنسب طبيب (Vector Matching - Cosine Similarity)</h3>
-                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.75rem;">مبني على مطابقة متجه الحالة مع تخصص الأطباء:</p>
+                <h3>ترشيح أنسب طبيب (Vector Matching)</h3>
                 ${matches.map(m => `
                     <div style="padding:0.75rem; background:var(--bg); border-radius:8px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
                         <div><b>${m.doctor.name}</b><br><small>${m.doctor.specialty}</small></div>
@@ -307,6 +318,25 @@ function sendAIChat() {
     box.innerHTML += `<div class="msg ai"><b>التصنيف:</b> ${res.category} (${res.confidence}%)<br>${res.demoExplanation}</div>`;
     input.value = "";
     box.scrollTop = box.scrollHeight;
+}
+
+function renderSubscription(db, main) {
+    const active = !!db.patients[0].elderlySubActive;
+    main.innerHTML = `
+        <h2 style="color:var(--primary); margin-bottom:1rem;">باقة الرعاية الخاصة لكبار السن والأسرة</h2>
+        <div class="premium-card">
+            <span class="premium-badge">MediXora Plus — اشتراك شهري</span>
+            <h3 style="color:#fff; font-size:1.5rem; margin-bottom:0.5rem;">باقة كبار السن والمتابعة العائلية (199 ج.م / شهرياً — تجريبي)</h3>
+            <ul style="margin:1rem 1.2rem; line-height:1.9;">
+                <li>تكبير الخطوط والأزرار لواجهة أوضح وأسهل لكبار السن.</li>
+                <li>ربط حسابات أفراد الأسرة لمتابعة المواعيد والأدوية.</li>
+                <li>تجهيز خدمة المتابعة الهاتفية وتذكيرات WhatsApp عبر n8n.</li>
+            </ul>
+            <button class="btn ${active ? 'btn-danger' : 'btn-warning'}" onclick="toggleElderlySubscription()">
+                ${active ? 'إلغاء الاشتراك والعودة للوضع العادي' : 'تفعيل الاشتراك التجريبي الآن'}
+            </button>
+        </div>
+    `;
 }
 
 function renderPlans(user, db, main) {

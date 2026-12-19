@@ -5,6 +5,7 @@
    - Shared Relational Database (Users, Patients, Doctors, Orgs...)
    - n8n Webhook Event Dispatcher Simulation
    - Bilingual Support (AR RTL / EN LTR)
+   - Paid Elderly & Family Care Subscription + AI Lab Image Scan
 ========================================================= */
 
 // 1) ABSTRACTION: Base abstract class
@@ -45,10 +46,10 @@ class UserAccount extends BaseEntity {
 const MedicalAIEngine = {
     // Keyword vectors: [Cardiology, Diabetes/Endocrine, Lab/Blood, Radiology/Bone]
     categoryVectors: {
-        cardiology:   [1.0, 0.1, 0.2, 0.0],
-        endocrinology:[0.1, 1.0, 0.4, 0.0],
-        laboratory:   [0.2, 0.4, 1.0, 0.1],
-        orthopedics:  [0.0, 0.0, 0.1, 1.0]
+        cardiology:    [1.0, 0.1, 0.2, 0.0],
+        endocrinology: [0.1, 1.0, 0.4, 0.0],
+        laboratory:    [0.2, 0.4, 1.0, 0.1],
+        orthopedics:   [0.0, 0.0, 0.1, 1.0]
     },
 
     // Convert text report/symptoms into feature vector
@@ -158,7 +159,17 @@ function seedDatabase() {
             { id: "U-ADM-1", name: "مدير النظام", email: "admin@medixora.demo", role: "admin", phone: "01000000099" }
         ],
         patients: [
-            { id: "P-1", userId: "U-PAT-1", name: "أحمد محمود", age: 58, gender: "Male", medicalHistory: "ضغط دم مرتفع، متابعة سكر تراكمي HbA1c", conditionText: "قلب ضغط سكر تحليل دم", familyMembers: [{ name: "يوسف أحمد", relation: "ابن", phone: "01012345678" }] }
+            {
+                id: "P-1",
+                userId: "U-PAT-1",
+                name: "أحمد محمود",
+                age: 58,
+                gender: "Male",
+                medicalHistory: "ضغط دم مرتفع، متابعة سكر تراكمي HbA1c",
+                conditionText: "قلب ضغط سكر تحليل دم",
+                elderlySubActive: false,
+                familyMembers: [{ name: "يوسف أحمد", relation: "ابن", phone: "01012345678" }]
+            }
         ],
         doctors: [
             { id: "D-1", userId: "U-DOC-1", name: "د. سارة خالد", specialty: "القلب والأوعية الدموية", vector: [1.0, 0.3, 0.4, 0.0], orgId: "O-1" },
@@ -287,7 +298,6 @@ const I18N = {
         heroDesc: "منصة ذكية مترابطة لإدارة رحلة المريض الصحية، تربط المرضى والأطباء والعيادات والمستشفيات مع نموذج ذكاء اصطناعي تجريبي وتكامل جاهز لـ n8n.",
         loginBtn: "تسجيل الدخول السريع",
         langBtn: "English",
-        elderlyBtn: "وضع كبار السن",
         logout: "تسجيل الخروج"
     },
     en: {
@@ -295,7 +305,6 @@ const I18N = {
         heroDesc: "A connected smart platform managing the full patient journey, linking patients, doctors, clinics & hospitals with demo AI and n8n automation hooks.",
         loginBtn: "Quick Demo Login",
         langBtn: "العربية",
-        elderlyBtn: "Elderly Mode",
         logout: "Logout"
     }
 };
@@ -319,8 +328,61 @@ function applyLanguage() {
     });
 }
 
-function toggleElderlyMode() {
-    document.body.classList.toggle("elderly-mode");
+function syncElderlyModeFromDB() {
+    const db = getDB();
+    const active = !!db.patients?.[0]?.elderlySubActive;
+    document.body.classList.toggle("elderly-mode", active);
 }
 
-document.addEventListener("DOMContentLoaded", applyLanguage);
+// 9) PAID SUBSCRIPTION: ELDERLY & FAMILY CARE
+function toggleElderlySubscription() {
+    const db = getDB();
+    const p = db.patients[0];
+    p.elderlySubActive = !p.elderlySubActive;
+    saveDB(db);
+    syncElderlyModeFromDB();
+    triggerN8nWebhook(
+        p.elderlySubActive ? "subscription_activated" : "subscription_cancelled",
+        { plan: "Elderly & Family Care", patientId: p.id }
+    );
+    if (typeof renderDashboard === "function") renderDashboard();
+}
+
+// 10) AI LAB IMAGE SCAN (DEMO OCR / VISION)
+function handleLabImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const preview = document.getElementById("labPreview");
+        if (preview) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+        }
+        const statusEl = document.getElementById("aiImageResult");
+        if (statusEl) {
+            statusEl.innerHTML = `
+                <div style="padding:1rem; background:#fff; border-radius:8px; border:1px solid var(--border); margin-top:10px;">
+                    <b>🔍 قراءة الصورة (${file.name}) عبر AI Vision (تجريبي)</b>
+                    <hr style="margin:8px 0; border-color:var(--border);">
+                    <p><b>البيانات المستخرجة (Demo OCR):</b></p>
+                    <ul style="margin-inline-start:1.2rem; font-size:0.92rem;">
+                        <li><b>HbA1c (السكر التراكمي):</b> 6.4% — مؤشر يحتاج متابعة بسيطة.</li>
+                        <li><b>Blood Pressure (ضغط الدم):</b> 130/85 mmHg — طبيعي مائل للارتفاع.</li>
+                    </ul>
+                    <p style="margin-top:8px; color:var(--primary); font-size:0.9rem;">
+                        <b>معناه المبدئي:</b> ده شرح تجريبي يوضح شكل قراءة التحليل عند ربط Vision API حقيقي؛ يُنصح بعرض الصورة على الطبيب المشرف.
+                    </p>
+                </div>
+            `;
+            triggerN8nWebhook("ai_lab_image_scanned", { fileName: file.name, type: file.type });
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    applyLanguage();
+    syncElderlyModeFromDB();
+});

@@ -353,6 +353,46 @@ input:focus, select:focus, textarea:focus {
     font-weight: 600;
 }
 
+/* Premium Subscription Card */
+.premium-card {
+    background: linear-gradient(135deg, #0b3954 0%, #087e8b 100%);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.premium-badge {
+    background: #fbbf24;
+    color: #0b3954;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+}
+
+/* AI Image Upload Box */
+.upload-zone {
+    display: block;
+    border: 2px dashed var(--secondary);
+    background: var(--secondary-light);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+.upload-zone img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+}
+
 .section-view { display: none; }
 .section-view.active { display: block; animation: fadeIn 0.25s ease; }
 
