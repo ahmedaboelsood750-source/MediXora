@@ -1,83 +1,84 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediXora | الرعاية الذكية، كل شيء في مكان واحد</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<nav class="navbar">
-    <a href="index.html" class="brand-logo">
-        <div class="brand-badge">M</div>
-        <div>Medi<span class="xora">Xora</span></div>
-    </a>
-    <div class="nav-actions">
-        <button class="btn btn-secondary btn-sm" onclick="toggleLanguage()" data-i18n="langBtn">English</button>
-        <a href="#demo-accounts" class="btn btn-primary btn-sm" data-i18n="loginBtn">تسجيل الدخول السريع</a>
-    </div>
-</nav>
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+            <div class="brand-badge">M</div>
+            <div>Medi<span class="xora">Xora</span></div>
+        </a>
+        <div class="nav-actions">
+            <button class="btn btn-secondary btn-sm" onclick="toggleLanguage()" data-i18n="langBtn">English</button>
+            <a href="#demo-accounts" class="btn btn-primary btn-sm" data-i18n="loginBtn">تسجيل الدخول السريع</a>
+        </div>
+    </nav>
 
-<section class="hero">
-    <h1>MediXora — <span data-i18n="tagline">الرعاية الذكية، كل شيء في مكان واحد</span></h1>
-    <p data-i18n="heroDesc">
-        منصة ذكية مترابطة لإدارة رحلة المريض الصحية، تربط المرضى والأطباء والعيادات والمستشفيات مع نموذج ذكاء اصطناعي تجريبي وتكامل جاهز لـ n8n.
-    </p>
-    <div class="hero-buttons">
-        <a href="#demo-accounts" class="btn btn-secondary">جرّب البروتوتايب المترابط الآن</a>
-        <a href="#how-it-works" class="btn btn-outline" style="color:#fff; border-color:#fff;">كيف يعمل النظام؟</a>
-    </div>
-</section>
+    <section class="hero">
+        <h1>MediXora — <span data-i18n="tagline">الرعاية الذكية، كل شيء في مكان واحد</span></h1>
+        <p data-i18n="heroDesc">
+            منصة ذكية مترابطة لإدارة رحلة المريض الصحية، تربط المرضى والأطباء والعيادات والمستشفيات مع نموذج ذكاء
+            اصطناعي تجريبي وتكامل جاهز لـ n8n.
+        </p>
+        <div class="hero-buttons">
+            <a href="#demo-accounts" class="btn btn-secondary">جرّب البروتوتايب المترابط الآن</a>
+            <a href="#how-it-works" class="btn btn-outline" style="color:#fff; border-color:#fff;">كيف يعمل النظام؟</a>
+        </div>
+    </section>
 
-<div class="container" id="demo-accounts">
-    <h2 style="color:var(--primary); margin-bottom:1rem;">اختر حساباً للدخول وتجربة الصلاحيات المترابطة (RBAC)</h2>
-    <p style="color:var(--text-muted); margin-bottom:1.5rem;">
-        جميع الحسابات تشترك في نفس قاعدة البيانات؛ أي تقرير يرفعه المريض يظهر فوراً عند الطبيب، وأي اعتماد أو خطة تظهر عند المريض والمؤسسة.
-    </p>
+    <div class="container" id="demo-accounts">
+        <h2 style="color:var(--primary); margin-bottom:1rem;">اختر حساباً للدخول وتجربة الصلاحيات المترابطة (RBAC)</h2>
+        <p style="color:var(--text-muted); margin-bottom:1.5rem;">
+            جميع الحسابات تشترك في نفس قاعدة البيانات؛ أي تقرير يرفعه المريض يظهر فوراً عند الطبيب، وأي اعتماد أو خطة
+            تظهر عند المريض والمؤسسة.
+        </p>
 
-    <div class="grid grid-4">
-        <div class="card role-card" onclick="loginAs('U-PAT-1')">
-            <h3>👤 المريض (Patient)</h3>
-            <p>أحمد محمود — رفع التقارير، المساعد الطبي AI، الأدوية، المواعيد، رحلة المريض، وباقة الاشتراك.</p>
-            <button class="btn btn-primary btn-sm" style="margin-top:10px;">دخول كمريض</button>
-        </div>
-        <div class="card role-card" onclick="loginAs('U-DOC-1')">
-            <h3>🩺 الطبيب (Doctor)</h3>
-            <p>د. سارة خالد — مراجعة التقارير، تفسير AI، اعتماد/رفض، إنشاء خطط متابعة.</p>
-            <button class="btn btn-secondary btn-sm" style="margin-top:10px;">دخول كطبيب</button>
-        </div>
-        <div class="card role-card" onclick="loginAs('U-ORG-1')">
-            <h3>🏥 المؤسسة (Hospital)</h3>
-            <p>مستشفى النور — إدارة الأطباء، المرضى المرتبطين، وطلبات الحجز.</p>
-            <button class="btn btn-primary btn-sm" style="margin-top:10px;">دخول كمستشفى</button>
-        </div>
-        <div class="card role-card" onclick="loginAs('U-ADM-1')">
-            <h3>🛡️ مدير النظام (Admin)</h3>
-            <p>الإحصائيات العامة، إدارة المستخدمين، وسجل أحداث n8n Webhooks.</p>
-            <button class="btn btn-outline btn-sm" style="margin-top:10px;">دخول كأدمن</button>
-        </div>
-    </div>
-</div>
-
-<div class="container" id="how-it-works">
-    <h2 style="color:var(--primary); margin-bottom:1rem;">البنية التقنية المستخدمة في النموذج الأولي</h2>
-    <div class="grid grid-3">
-        <div class="card">
-            <h3>OOP & Clean Architecture</h3>
-            <p>تطبيق عملي لـ <b>Abstraction</b> و<b>Encapsulation</b> (عبر Private Fields) و<b>Composition</b> لدمج ملف المريض والطبيب والتقارير في كائن واحد.</p>
-        </div>
-        <div class="card">
-            <h3>AI Classification & Vectors</h3>
-            <p>تحليل نصوص التقارير وتحويلها لمتجهات (Vectors) مع خوارزمية <b>Cosine Similarity</b> لتصنيف التقرير وترشيح أنسب طبيب.</p>
-        </div>
-        <div class="card">
-            <h3>n8n Automation Ready</h3>
-            <p>محاكاة إرسال <b>Webhooks</b> فورية عند رفع تقرير أو اعتماده أو حجز موعد، مع تسجيلها في سجل النشاطات.</p>
+        <div class="grid grid-4">
+            <div class="card role-card" onclick="loginAs('U-PAT-1')">
+                <h3>👤 المريض (Patient)</h3>
+                <p>أحمد محمود — رفع التقارير، المساعد الطبي AI، الأدوية، المواعيد، رحلة المريض، وباقة الاشتراك.</p>
+                <button class="btn btn-primary btn-sm" style="margin-top:10px;">دخول كمريض</button>
+            </div>
+            <div class="card role-card" onclick="loginAs('U-DOC-1')">
+                <h3>🩺 الطبيب (Doctor)</h3>
+                <p>د. سارة خالد — مراجعة التقارير، تفسير AI، اعتماد/رفض، إنشاء خطط متابعة.</p>
+                <button class="btn btn-secondary btn-sm" style="margin-top:10px;">دخول كطبيب</button>
+            </div>
+            <div class="card role-card" onclick="loginAs('U-ORG-1')">
+                <h3>🏥 المؤسسة (Hospital)</h3>
+                <p>مستشفى النور — إدارة الأطباء، المرضى المرتبطين، وطلبات الحجز.</p>
+                <button class="btn btn-primary btn-sm" style="margin-top:10px;">دخول كمستشفى</button>
+            </div>
+            <div class="card role-card" onclick="loginAs('U-ADM-1')">
+                <h3>🛡️ مدير النظام (Admin)</h3>
+                <p>الإحصائيات العامة، إدارة المستخدمين، وسجل أحداث n8n Webhooks.</p>
+                <button class="btn btn-outline btn-sm" style="margin-top:10px;">دخول كأدمن</button>
+            </div>
         </div>
     </div>
-</div>
 
-<script src="script.js"></script>
+    <div class="container" id="how-it-works">
+        <div class="card" style="border-inline-start: 5px solid var(--secondary);">
+            <h2 style="color:var(--primary); margin-bottom:0.85rem;">Our Final Project – MediXora</h2>
+            <p style="color:var(--text); font-size:1.02rem; line-height:1.9;">
+                يهدف المشروع النهائي إلى إنشاء منصة رعاية صحية ذكية متكاملة، تعتمد على تطوير نموذج ذكاء اصطناعي (AI
+                Model) لتحليل تقارير التحاليل الطبية وتبسيط نتائجها ومساعدة المريض على فهمها، مع استخدام n8n لربط مكونات
+                النظام وأتمتة المهام، مثل إرسال إشعارات وتذكيرات تلقائية بمواعيد الأدوية والتحاليل والزيارات الطبية. كما
+                يوفر النظام ملفًا طبيًا إلكترونيًا وخدمات متابعة المرضى، مع إمكانية الربط بالعيادات والمستشفيات ومعامل
+                التحاليل. وتتم جميع العمليات الطبية تحت إشراف الأطباء المختصين، ولا يتم اعتماد أي تفسير أو معلومة طبية
+                نهائية من الذكاء الاصطناعي إلا بعد مراجعة الطبيب وموافقته.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
